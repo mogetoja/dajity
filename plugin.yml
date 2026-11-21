@@ -1,0 +1,39 @@
+name: DajItemy
+main: pl.dajitemy.DajPlugin
+version: 1.0
+api-version: 1.13
+description: Komendy /daj... i /adaj... z GUI do ustawiania itemow
+
+commands:
+  dajeve:
+    description: Daje item eve graczowi
+    usage: /dajeve <nick> <nazwa> [ilosc]
+  adajeve:
+    description: Zarzadzanie itemami eve
+    usage: /adajeve <dodaj|usun|lista> [nazwa]
+  dajmiecz:
+    description: Daje miecz graczowi
+    usage: /dajmiecz <nick> <nazwa/liczba> [ilosc]
+  adajmiecz:
+    description: Zarzadzanie mieczami
+    usage: /adajmiecz <dodaj|usun|lista> [nazwa/liczba]
+  dajtoolsy:
+    description: Daje toolsy graczowi
+    usage: /dajtoolsy <nick> <nazwa/liczba> [ilosc]
+  adajtoolsy:
+    description: Zarzadzanie toolsami
+    usage: /adajtoolsy <dodaj|usun|lista> [nazwa/liczba]
+  dajseta:
+    description: Daje seta graczowi
+    usage: /dajseta <nick> <nazwa/liczba> [ilosc]
+  adajseta:
+    description: Zarzadzanie setami
+    usage: /adajseta <dodaj|usun|lista> [nazwa/liczba]
+
+permissions:
+  dajitemy.daj:
+    description: Uzywanie komend /daj...
+    default: op
+  dajitemy.admin:
+    description: Uzywanie komend /adaj...
+    default: op
