@@ -87,7 +87,7 @@ public class DajPlugin extends JavaPlugin implements Listener, TabExecutor {
             getCommand(k.adminCmd).setExecutor(this);
             getCommand(k.adminCmd).setTabCompleter(this);
         }
-        czesci.put("dajbanie", "_HELMET");
+        czesci.put("dajbanie", "PLAYER_HEAD");
         czesci.put("dajklate", "_CHESTPLATE");
         czesci.put("dajspodnie", "_LEGGINGS");
         czesci.put("dajbuty", "_BOOTS");

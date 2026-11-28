@@ -30,7 +30,7 @@ commands:
     description: Zarzadzanie setami
     usage: /adajseta <dodaj|usun|lista> [nazwa/liczba]
   dajbanie:
-    description: Daje helm z seta
+    description: Daje banie (glowe gracza) z seta
     usage: /dajbanie <nick> <nazwa/liczba> [ilosc]
   dajklate:
     description: Daje klate z seta
