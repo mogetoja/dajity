@@ -29,6 +29,18 @@ commands:
   adajseta:
     description: Zarzadzanie setami
     usage: /adajseta <dodaj|usun|lista> [nazwa/liczba]
+  dajbanie:
+    description: Daje helm z seta
+    usage: /dajbanie <nick> <nazwa/liczba> [ilosc]
+  dajklate:
+    description: Daje klate z seta
+    usage: /dajklate <nick> <nazwa/liczba> [ilosc]
+  dajspodnie:
+    description: Daje spodnie z seta
+    usage: /dajspodnie <nick> <nazwa/liczba> [ilosc]
+  dajbuty:
+    description: Daje buty z seta
+    usage: /dajbuty <nick> <nazwa/liczba> [ilosc]
 
 permissions:
   dajitemy.daj:

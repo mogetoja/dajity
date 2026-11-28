@@ -68,6 +68,8 @@ public class DajPlugin extends JavaPlugin implements Listener, TabExecutor {
     private YamlConfiguration data;
     private final Map<String, Kat> daj = new HashMap<String, Kat>();
     private final Map<String, Kat> admin = new HashMap<String, Kat>();
+    /** Komendy dajace jedna czesc seta: komenda -> koncowka nazwy materialu */
+    private final Map<String, String> czesci = new HashMap<String, String>();
 
     @Override
     public void onEnable() {
@@ -84,6 +86,14 @@ public class DajPlugin extends JavaPlugin implements Listener, TabExecutor {
             getCommand(k.dajCmd).setTabCompleter(this);
             getCommand(k.adminCmd).setExecutor(this);
             getCommand(k.adminCmd).setTabCompleter(this);
+        }
+        czesci.put("dajbanie", "_HELMET");
+        czesci.put("dajklate", "_CHESTPLATE");
+        czesci.put("dajspodnie", "_LEGGINGS");
+        czesci.put("dajbuty", "_BOOTS");
+        for (String c : czesci.keySet()) {
+            getCommand(c).setExecutor(this);
+            getCommand(c).setTabCompleter(this);
         }
         Bukkit.getPluginManager().registerEvents(this, this);
     }
@@ -134,7 +144,10 @@ public class DajPlugin extends JavaPlugin implements Listener, TabExecutor {
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         String name = cmd.getName().toLowerCase(Locale.ROOT);
         if (daj.containsKey(name)) {
-            return komendaDaj(sender, daj.get(name), name, args);
+            return komendaDaj(sender, daj.get(name), name, args, null);
+        }
+        if (czesci.containsKey(name)) {
+            return komendaDaj(sender, Kat.SET, name, args, czesci.get(name));
         }
         if (admin.containsKey(name)) {
             return komendaAdmin(sender, admin.get(name), name, args);
@@ -142,7 +155,7 @@ public class DajPlugin extends JavaPlugin implements Listener, TabExecutor {
         return false;
     }
 
-    private boolean komendaDaj(CommandSender sender, Kat k, String cmd, String[] args) {
+    private boolean komendaDaj(CommandSender sender, Kat k, String cmd, String[] args, String koncowka) {
         if (!sender.hasPermission("dajitemy.daj")) {
             sender.sendMessage(PREFIX + ChatColor.RED + "Brak uprawnien.");
             return true;
@@ -164,6 +177,20 @@ public class DajPlugin extends JavaPlugin implements Listener, TabExecutor {
             sender.sendMessage(PREFIX + ChatColor.RED + "Nie ma takiego (" + k.nazwa + "): " + nazwa
                     + ". Dodaj przez /" + k.adminCmd + " dodaj " + nazwa);
             return true;
+        }
+
+        if (koncowka != null) {
+            List<ItemStack> czesc = new ArrayList<ItemStack>();
+            for (ItemStack i : items) {
+                if (i.getType().name().endsWith(koncowka)) {
+                    czesc.add(i);
+                }
+            }
+            if (czesc.isEmpty()) {
+                sender.sendMessage(PREFIX + ChatColor.RED + "Set '" + nazwa + "' nie ma tej czesci.");
+                return true;
+            }
+            items = czesc;
         }
 
         int ilosc = 1;
@@ -308,8 +335,8 @@ public class DajPlugin extends JavaPlugin implements Listener, TabExecutor {
         String name = cmd.getName().toLowerCase(Locale.ROOT);
         List<String> out = new ArrayList<String>();
 
-        if (daj.containsKey(name)) {
-            Kat k = daj.get(name);
+        if (daj.containsKey(name) || czesci.containsKey(name)) {
+            Kat k = czesci.containsKey(name) ? Kat.SET : daj.get(name);
             if (args.length == 1) {
                 for (Player p : Bukkit.getOnlinePlayers()) {
                     if (p.getName().toLowerCase(Locale.ROOT).startsWith(args[0].toLowerCase(Locale.ROOT))) {
