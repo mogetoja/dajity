@@ -87,7 +87,7 @@ public class DajPlugin extends JavaPlugin implements Listener, TabExecutor {
             getCommand(k.adminCmd).setExecutor(this);
             getCommand(k.adminCmd).setTabCompleter(this);
         }
-        czesci.put("dajbanie", "PLAYER_HEAD");
+        czesci.put("dajbanie", "BANIA");
         czesci.put("dajklate", "_CHESTPLATE");
         czesci.put("dajspodnie", "_LEGGINGS");
         czesci.put("dajbuty", "_BOOTS");
@@ -132,6 +132,19 @@ public class DajPlugin extends JavaPlugin implements Listener, TabExecutor {
             return new java.util.TreeSet<String>();
         }
         return new java.util.TreeSet<String>(sec.getKeys(false));
+    }
+
+    /** Czy material pasuje do czesci seta. "BANIA" = dowolna glowa/czaszka (nie helm). */
+    private static boolean pasuje(Material m, String koncowka) {
+        String n = m.name();
+        if (koncowka.equals("BANIA")) {
+            if (n.contains("PATTERN") || n.contains("SHERD") || n.contains("BANNER")) {
+                return false;
+            }
+            // PLAYER_HEAD, ZOMBIE_HEAD, SKELETON_SKULL, ... oraz stare SKULL_ITEM / SKULL
+            return n.contains("HEAD") || n.contains("SKULL");
+        }
+        return n.endsWith(koncowka);
     }
 
     private static boolean pusty(ItemStack i) {
@@ -182,7 +195,7 @@ public class DajPlugin extends JavaPlugin implements Listener, TabExecutor {
         if (koncowka != null) {
             List<ItemStack> czesc = new ArrayList<ItemStack>();
             for (ItemStack i : items) {
-                if (i.getType().name().endsWith(koncowka)) {
+                if (pasuje(i.getType(), koncowka)) {
                     czesc.add(i);
                 }
             }
